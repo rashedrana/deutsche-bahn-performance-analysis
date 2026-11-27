@@ -4,6 +4,14 @@ A reproducible data-analysis project on the performance of Deutsche Bahn (DB), G
 
 **Data (100% real, published sources):** every value comes from Deutsche Bahn's own annual publications — the *Daten & Fakten* / *Facts & Figures* booklets (2013, 2019, 2020, 2024 editions), the Integrated Reports and Geschäftsberichte, and DB's annual-results press releases — cross-checked against the German Bundestag's published answers to parliamentary questions (Drucksachen 19/1983, 19/3247, 19/9205, which reproduce DB AG's own punctuality tables), Destatis and dpa/tagesschau reporting of DB's official figures. The compiled dataset (8 series, 2010–2024) ships in `data/db_performance.csv`; `data/sources.md` documents the source of every series, the cross-checks performed, the discrepancies found (and how they were resolved), and the two cells that were deliberately left empty because no consistent published figure exists (regional punctuality 2010; gross capital expenditures 2014).
 
+## Citation
+
+If you use this work, please cite the preprint:
+
+Rana, R. (2026). From Pandemic Shock to Deutschlandticket: Structural Breaks in Deutsche Bahn's Punctuality and Passenger Performance, 2010–2024. Zenodo. https://doi.org/10.5281/zenodo.24575867
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24575867.svg)](https://doi.org/10.5281/zenodo.24575867)
+
 ## Key findings
 
 1. **Long-distance punctuality did not decline gradually — it broke.** From 2010 to 2019 it oscillated around ~76.5% with no trend (OLS slope +0.04 percentage points per year, p = 0.91). After a pandemic spike to a series-record 81.8% in 2020, it fell to 65.2% (2022), 64.0% (2023) and 62.5% (2024) — 13.4 points below 2019 and the lowest value in the published record. Extending the 2010–2019 trend predicts 76.8% for 2024; the actual shortfall is 14.3 points.
