@@ -1,4 +1,4 @@
--- Deutsche Bahn performance 2010-2024: analysis queries (SQLite).
+-- Deutsche Bahn performance 2010–2024: analysis queries (SQLite).
 -- Table: db_performance (one row per year), built by src/build_db.py from
 -- data/db_performance.csv (Deutsche Bahn published key figures; sources
 -- and audit trail in data/sources.md).
@@ -12,7 +12,7 @@ FROM db_performance
 WHERE punctuality_long_distance_pct < 70
 ORDER BY year;
 
--- Q3: Period averages - pre-COVID decade, COVID years, flat-fare era
+-- Q3: Period averages, pre-COVID decade, COVID years, flat-fare era
 SELECT CASE
          WHEN year <= 2019 THEN '2010-2019 pre-COVID'
          WHEN year <= 2021 THEN '2020-2021 COVID'
@@ -38,7 +38,7 @@ SELECT year,
 FROM db_performance
 ORDER BY year;
 
--- Q5: The COVID window in detail (2019 baseline vs 2020-2022)
+-- Q5: The COVID window in detail (2019 baseline vs 2020–2022)
 SELECT year, punctuality_long_distance_pct, punctuality_regional_pct,
        passengers_long_distance_mn, passengers_regional_mn,
        passengers_rail_germany_mn
@@ -82,7 +82,7 @@ FROM db_performance
 WHERE gross_capex_eur_mn IS NOT NULL
 ORDER BY year;
 
--- Q9: Infrastructure-related delays vs long-distance punctuality (2020-2024)
+-- Q9: Infrastructure-related delays vs long-distance punctuality (2020–2024)
 SELECT year, infra_delay_lost_units_per_day, punctuality_long_distance_pct
 FROM db_performance
 WHERE infra_delay_lost_units_per_day IS NOT NULL

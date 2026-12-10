@@ -157,7 +157,7 @@ def main():
     shade(ax)
     save(fig, "fig7_break_model.png")
 
-    # Fig 8: infrastructure delays + LD punctuality, 2020-2024
+    # Fig 8: infrastructure delays + LD punctuality, 2020–2024
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
     d = df.dropna(subset=[INF])
     ax.bar(d.year, d[INF], color="#c60", alpha=0.8, width=0.55,

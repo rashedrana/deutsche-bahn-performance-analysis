@@ -41,7 +41,7 @@ ORDER BY year;
 |   2023 |                            64   |
 |   2024 |                            62.5 |
 
-## Q3: Period averages - pre-COVID decade, COVID years, flat-fare era
+## Q3: Period averages, pre-COVID decade, COVID years, flat-fare era
 
 ```sql
 SELECT CASE
@@ -60,9 +60,9 @@ ORDER BY MIN(year);
 
 | period                  |   avg_ld_punctuality |   avg_reg_punctuality |   avg_ld_passengers_mn |   avg_reg_passengers_mn |   avg_gross_capex_eur_mn |
 |:------------------------|---------------------:|----------------------:|-----------------------:|------------------------:|-------------------------:|
-| 2010-2019 pre-COVID     |                 76.5 |                  94.6 |                  135.4 |                    1887 |                     9365 |
-| 2020-2021 COVID         |                 78.5 |                  95.2 |                   81.7 |                    1168 |                    14895 |
-| 2022-2024 flat-fare era |                 63.9 |                  91.4 |                  135.2 |                    1678 |                    16421 |
+| 2010–2019 pre-COVID     |                 76.5 |                  94.6 |                  135.4 |                    1887 |                     9365 |
+| 2020–2021 COVID         |                 78.5 |                  95.2 |                   81.7 |                    1168 |                    14895 |
+| 2022–2024 flat-fare era |                 63.9 |                  91.4 |                  135.2 |                    1678 |                    16421 |
 
 ## Q4: Year-on-year changes in long-distance punctuality and total passengers
 
@@ -97,7 +97,7 @@ ORDER BY year;
 |   2023 |                       -1.2 |                           5.8 |
 |   2024 |                       -1.5 |                           1.6 |
 
-## Q5: The COVID window in detail (2019 baseline vs 2020-2022)
+## Q5: The COVID window in detail (2019 baseline vs 2020–2022)
 
 ```sql
 SELECT year, punctuality_long_distance_pct, punctuality_regional_pct,
@@ -150,8 +150,8 @@ ORDER BY MIN(year);
 
 | period    |   years_available |   total_gross_capex_eur_mn |   avg_gross_capex_eur_mn |
 |:----------|------------------:|---------------------------:|-------------------------:|
-| 2010-2019 |                 9 |                      84285 |                     9365 |
-| 2020-2024 |                 5 |                      79051 |                    15810 |
+| 2010–2019 |                 9 |                      84285 |                     9365 |
+| 2020–2024 |                 5 |                      79051 |                    15810 |
 
 ## Q8: Years in which investment rose but long-distance punctuality fell
 
@@ -186,7 +186,7 @@ ORDER BY year;
 |   2023 |                5.4 |                       -1.2 |
 |   2024 |               14.6 |                       -1.5 |
 
-## Q9: Infrastructure-related delays vs long-distance punctuality (2020-2024)
+## Q9: Infrastructure-related delays vs long-distance punctuality (2020–2024)
 
 ```sql
 SELECT year, infra_delay_lost_units_per_day, punctuality_long_distance_pct

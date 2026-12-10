@@ -88,7 +88,7 @@ def main():
          "n_years": int(len(df))}
     at = df.set_index("year")
 
-    # --- Finding 1: levels and the punctuality decline -----------------------
+    # Finding 1: levels and the punctuality decline
     R["ld_punct_2010"] = float(at.loc[2010, LD])
     R["ld_punct_2019"] = float(at.loc[2019, LD])
     R["ld_punct_2020"] = float(at.loc[2020, LD])
@@ -109,7 +109,7 @@ def main():
     R["ld_trend_2010_2024"] = trend(df, LD, 2010, 2024)
     R["reg_trend_2011_2019"] = trend(df, RG, 2011, 2019)
     R["reg_trend_2011_2024"] = trend(df, RG, 2011, 2024)
-    # counterfactual: 2010-2019 LD trend extended to 2022-2024
+    # counterfactual: 2010–2019 LD trend extended to 2022–2024
     pre = df[df.year <= 2019]
     Xm = sm.add_constant((pre.year - 2010).astype(float).values)
     tm = ols(pre[LD], Xm)
@@ -118,7 +118,7 @@ def main():
         R[f"ld_punct_counterfactual_{yr}"] = round(pred, 1)
         R[f"ld_punct_gap_{yr}_pp"] = round(float(at.loc[yr, LD] - pred), 1)
 
-    # --- Finding 2: the two-break models --------------------------------------
+    # Finding 2: the two-break models
     R["model_ld_punct"] = break_model(df, LD)
     R["model_reg_punct"] = break_model(df, RG)
     R["model_ld_pax_log"] = break_model(df, PLD, log=True)
@@ -136,7 +136,7 @@ def main():
                 m[f"{name}_pct"] = round(
                     float((np.exp(m[f"coef_{name}"]) - 1) * 100), 1)
 
-    # --- Finding 3: COVID collapse and the incomplete recovery ----------------
+    # Finding 3: COVID collapse and the incomplete recovery
     for col, key in [(PLD, "ld"), (PRG, "reg"), (PDE, "total")]:
         v19, v20, v21, v24 = (float(at.loc[y, col])
                               for y in (2019, 2020, 2021, 2024))
@@ -163,7 +163,7 @@ def main():
     R["reg_pax_years_to_2019_at_2024_growth"] = round(
         float(np.log(at.loc[2019, PRG] / at.loc[2024, PRG]) / np.log(g)), 1)
 
-    # --- Finding 4: investment rose, punctuality fell --------------------------
+    # Finding 4: investment rose, punctuality fell
     cap = df.dropna(subset=[CAP])
     R["capex_2010"] = float(at.loc[2010, CAP])
     R["capex_2019"] = float(at.loc[2019, CAP])
@@ -177,7 +177,7 @@ def main():
     R["capex_sum_available_years_bn"] = round(float(cap[CAP].sum()) / 1000, 1)
     R["capex_n_years_available"] = int(len(cap))
 
-    # --- Finding 5: correlations ----------------------------------------------
+    # Finding 5: correlations
     R["corr_ld_punct_capex"] = corr(df, LD, CAP)
     R["corr_ld_punct_ld_pax"] = corr(df, LD, PLD)
     R["corr_ld_punct_reg_punct"] = corr(df, LD, RG)
@@ -187,13 +187,13 @@ def main():
     pre19 = df[df.year <= 2019]
     R["corr_ld_punct_capex_pre2020"] = corr(pre19, LD, CAP)
 
-    # --- Finding 6: infrastructure delays (2020-2024, descriptive) -------------
+    # Finding 6: infrastructure delays (2020–2024, descriptive)
     R["infra_delays_2020"] = float(at.loc[2020, INF])
     R["infra_delays_2024"] = float(at.loc[2024, INF])
     R["infra_delays_change_2020_2024_pct"] = round(
         float(at.loc[2024, INF] / at.loc[2020, INF] - 1) * 100, 1)
 
-    # --- Finding 7: revenues (descriptive only; scope breaks) ------------------
+    # Finding 7: revenues (descriptive only; scope breaks)
     R["revenues_2019"] = float(at.loc[2019, REV])
     R["revenues_2022"] = float(at.loc[2022, REV])
     R["revenues_change_2019_2022_pct"] = round(
